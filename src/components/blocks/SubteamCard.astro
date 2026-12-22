@@ -2,7 +2,10 @@
 import TeamModal from "./TeamModal.astro";
 import TeamIcon from "../icons/TeamIcon.astro";
 
+import type { SubteamProfile } from "../../data/subteams";
 interface Props {
+  profile?: SubteamProfile;
+  imageAlt?: string;
   id: string;
   name: string;
   icon: string;
@@ -11,8 +14,16 @@ interface Props {
   teamImage: string;
 }
 
-const { id, name, icon, description, responsibilities, teamImage } =
-  Astro.props;
+const {
+  profile,
+  imageAlt,
+  id,
+  name,
+  icon,
+  description,
+  responsibilities,
+  teamImage,
+} = Astro.props;
 ---
 
 <div class="flex w-full flex-none flex-col items-center sm:w-[15rem]">
@@ -30,6 +41,8 @@ const { id, name, icon, description, responsibilities, teamImage } =
   </button>
 
   <TeamModal
+    profile={profile}
+    imageAlt={imageAlt}
     id={id}
     name={name}
     description={description}

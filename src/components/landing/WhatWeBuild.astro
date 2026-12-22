@@ -7,7 +7,7 @@ import FallbackImage from "../ui/FallbackImage.astro";
 const cards = [
   {
     title: "Agrobot",
-    image: "agrobot-projects-2.jpg",
+    image: "/machined-plate.webp",
     description:
       "Autonomous robots that support precision agriculture, reduce manual labour, and improve farm efficiency.",
     link: "/projects",
@@ -31,7 +31,11 @@ const cards = [
         <article class="flex flex-col items-center text-center">
           <FallbackImage
             src={card.image}
-            alt={card.title}
+            alt={
+              card.image === "/machined-plate.webp"
+                ? "A machined metal plate held in the workshop"
+                : card.title
+            }
             class="aspect-4/3 w-full rounded-2xl"
           />
 

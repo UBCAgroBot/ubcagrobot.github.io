@@ -1,4 +1,5 @@
 ---
+import { subteams } from "../../data/subteams";
 import FallbackImage from "../ui/FallbackImage.astro";
 import SectionHeading from "../ui/SectionHeading.astro";
 
@@ -29,18 +30,21 @@ const leads = [
     role: "Marketing Lead",
     linkedin: "https://www.linkedin.com/in/arjunarunprakash/",
   },
-  {
-    name: "Omar Yusuf",
-    img: "/headshots/omar-y.jpg",
-    role: "Mech Lead",
-    linkedin: "https://www.linkedin.com/in/omar-z-yusuf/",
-  },
-  {
-    name: "Daniel Ma",
-    img: "/headshots/daniel_ma_headshot.png",
-    role: "System Lead",
-    linkedin: "https://www.linkedin.com/in/daniel-mwj/",
-  },
+  ...Object.values(subteams).map((team) => ({
+    name: team.lead,
+    role: team.role,
+    img:
+      team === subteams.Mechatronics
+        ? "/headshots/omar-y.jpg"
+        : team === subteams["System Architecture"]
+          ? "/headshots/daniel_ma_headshot.png"
+          : "",
+    linkedin:
+      team.linkedin ||
+      (team === subteams["System Architecture"]
+        ? "https://www.linkedin.com/in/daniel-mwj/"
+        : ""),
+  })),
 ];
 
 const scrollingLeads = [...leads, ...leads];
@@ -58,15 +62,19 @@ const scrollingLeads = [...leads, ...leads];
         {
           scrollingLeads.map((lead, index) => (
             <article
-              class="group shrink-0 text-center"
+              class="group w-32 shrink-0 text-center sm:w-36 md:w-40"
               aria-label={`${lead.name}, ${lead.role}`}
             >
               <a
-                href={lead.linkedin}
+                href={lead.linkedin || undefined}
                 target="_blank"
                 rel="noopener noreferrer"
                 class="lead-link block"
-                aria-label={`View ${lead.name}'s LinkedIn profile`}
+                aria-label={
+                  lead.linkedin
+                    ? `View ${lead.name}'s LinkedIn profile`
+                    : undefined
+                }
               >
                 <FallbackImage
                   src={lead.img}

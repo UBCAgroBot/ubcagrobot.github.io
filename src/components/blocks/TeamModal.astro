@@ -1,7 +1,10 @@
 ---
 import FallbackImage from "../ui/FallbackImage.astro";
 
+import type { SubteamProfile } from "../../data/subteams";
 interface Props {
+  profile?: SubteamProfile;
+  imageAlt?: string;
   id: string;
   name: string;
   description: string;
@@ -9,7 +12,15 @@ interface Props {
   teamImage: string;
 }
 
-const { id, name, description, responsibilities, teamImage } = Astro.props;
+const {
+  profile,
+  imageAlt,
+  id,
+  name,
+  description,
+  responsibilities,
+  teamImage,
+} = Astro.props;
 const titleId = `${id}-title`;
 ---
 
@@ -28,7 +39,7 @@ const titleId = `${id}-title`;
       onclick="this.closest('dialog').close()"></button>
 
     <div
-      class="relative w-full max-w-2xl overflow-hidden rounded-[2rem] bg-white text-left shadow-xl"
+      class="relative max-h-full w-full max-w-2xl overflow-y-auto overscroll-contain rounded-[2rem] bg-white text-left shadow-xl"
     >
       <button
         type="button"
@@ -53,7 +64,7 @@ const titleId = `${id}-title`;
 
       <FallbackImage
         src={teamImage}
-        alt={`${name} team`}
+        alt={imageAlt ?? `${name} team`}
         class="h-56 w-full sm:h-64"
       />
 
@@ -77,6 +88,31 @@ const titleId = `${id}-title`;
           )
         }
 
+        {
+          profile && (
+            <div class="mt-6 space-y-5 text-base leading-relaxed text-slate-600">
+              <p class="font-medium text-slate-900">
+                {profile.lead} · {profile.role}
+                <br />
+                Approx. {profile.members} · {profile.hours} hours/week
+              </p>
+              {profile.keywords && <p class="italic">{profile.keywords}</p>}
+              {[
+                ["Current work", profile.project],
+                ["Who it’s for and what you’ll learn", profile.learning],
+                ["Tools and technologies", profile.tools],
+                ["Collaboration", profile.collaboration],
+              ].map(([heading, body]) => (
+                <div>
+                  <h3 class="mb-2 text-sm font-semibold tracking-wide text-slate-900 uppercase">
+                    {heading}
+                  </h3>
+                  <p class="whitespace-pre-line">{body}</p>
+                </div>
+              ))}
+            </div>
+          )
+        }
         {
           responsibilities.length > 0 && (
             <div class="mt-6">

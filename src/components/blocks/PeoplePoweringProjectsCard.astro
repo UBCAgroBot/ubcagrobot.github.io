@@ -9,7 +9,10 @@ interface Props {
 const { quote, author } = Astro.props;
 ---
 
-<Card as="figure" class="flex h-full flex-col justify-between gap-8 bg-white">
+<Card
+  as="figure"
+  class="flex w-full flex-col justify-between gap-8 bg-white md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]"
+>
   <blockquote class="text-lg leading-relaxed text-slate-700">
     "{quote}"
   </blockquote>

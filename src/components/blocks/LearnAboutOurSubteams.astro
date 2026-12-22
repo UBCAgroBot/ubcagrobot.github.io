@@ -1,9 +1,13 @@
 ---
+import { subteams } from "../../data/subteams";
 import Section from "../ui/Section.astro";
 import SectionHeading from "../ui/SectionHeading.astro";
 import SubteamCard from "./SubteamCard.astro";
 
+import type { SubteamProfile } from "../../data/subteams";
 interface Subteam {
+  profile?: SubteamProfile;
+  imageAlt?: string;
   id: string;
   name: string;
   icon: string;
@@ -30,55 +34,58 @@ const {
       subteams: [
         {
           id: "eletrical",
-          name: "Electrical",
+          name: subteams["Electrical"].name,
           icon: "electrical",
-          description:
-            "The Electrical Team plays a crucial role in AgroBot's success by designing, assembling, and integrating its power systems. They create detailed electrical schematics, select high-quality components, and ensure efficient power management throughout the robot. The team rigorously tests and implements quality control measures to guarantee reliable performance in all conditions. Their work ensures that AgroBot's electrical systems are robust, dependable, and capable of supporting its autonomous operations effectively.",
+          description: subteams["Electrical"].description,
+          profile: subteams["Electrical"],
           responsibilities: [],
-          teamImage: "/electrical-team.jpg",
+          teamImage: "/electrical-bench.webp",
+          imageAlt:
+            "Oscilloscope and test equipment on the Electrical team’s workbench",
         },
         {
           id: "applied-ai",
           name: "Applied AI",
           icon: "applied-ai",
           description:
-            "The Applied AI sub-team pioneers the development of machine learning models and AI to tackle a variety of AgroBot's tasks, from plant identification to advanced machine vision. The team works on detecting maize and weeds, segmenting grape clusters, and integrating their models into the Robot Operating System (ROS) for real-world application. By exploring the intersection of AI research and emerging Agri-Tech, members continually push the boundaries of agricultural innovation. Their work ensures AgroBot can operate efficiently and accurately across diverse farming environments, making a tangible impact in sustainable agriculture.",
+            "The Applied AI sub-team pioneers the development of machine learning models and AI to tackle a variety of Agrobot's tasks, from plant identification to advanced machine vision. The team works on detecting maize and weeds, segmenting grape clusters, and integrating their models into the Robot Operating System (ROS) for real-world application. By exploring the intersection of AI research and emerging Agri-Tech, members continually push the boundaries of agricultural innovation. Their work ensures Agrobot can operate efficiently and accurately across diverse farming environments, making a tangible impact in sustainable agriculture.",
           responsibilities: [],
           teamImage: "/applied-ai-team.jpg",
         },
         {
           id: "Mechatronics",
-          name: "Mechatronics",
+          name: subteams["Mechatronics"].name,
           icon: "mechatronics",
-          description:
-            "The mechatronics sub-team is responsible for several projects including designing the weed targeting and elimination modules for the Agrobot and an agricultural robotic arm. We combine mechanical, electrical, and software engineering to create these systems. Currently we are working on completing our herbicide dispersion system for the latest Agrobot model as well as beginning design for a robotic arm capable of performing a wide range of agricultural related tasks such as picking fruit, testing for ripeness, and obtaining plant samples. In the future, this arm may be mounted on top of the Agrobot. We are seeking members with an interest in working within a multidisciplinary team and in enhancing their skills in either mechanical design, electrical design, or programming mechatronic systems.",
+          description: subteams["Mechatronics"].description,
+          profile: subteams["Mechatronics"],
           responsibilities: [],
           teamImage: "/re-mechatronics.jpg",
         },
         {
           id: "chassis/powerTrain",
-          name: "Chassis/Power Train",
+          name: subteams["Mechanical"].name,
           icon: "chassis-powertrain",
-          description:
-            "The Chassis/Powertrain sub-team designs and builds AgroBot's chassis and powertrain, ensuring smooth mobility and seamless integration of all components. They carefully select motors and power transmission systems, perform finite element analysis to guarantee safety and durability, and develop detailed design solutions. The team also assembles components from other sub-teams onto AgroBot's main body, creating a cohesive and fully functional robot. This sub-team is perfect for those interested in mechanical design, manufacturing, and bringing complex robotic systems to life.",
+          description: subteams["Mechanical"].description,
+          profile: subteams["Mechanical"],
           responsibilities: [],
-          teamImage: "/chassis-powertrain-team.jpg",
+          teamImage: "/drive-wheel.webp",
+          imageAlt: "Drive wheel mounted on the robot frame",
         },
         {
           id: "navigation",
-          name: "Navigation",
+          name: subteams["Navigation"].name,
           icon: "navigation",
-          description:
-            "The Navigation sub-team develops the localization, planning, and motion-control systems that allow AgroBot to travel safely and accurately in the field. The team works on multi-sensor perception, waypoint planning, obstacle avoidance, and autonomous path following to ensure the robot can navigate real agricultural environments with confidence. By integrating data from cameras, sensors, and other perception systems, the Navigation team turns raw environmental information into actionable movement decisions for the robot.",
+          description: subteams["Navigation"].description,
+          profile: subteams["Navigation"],
           responsibilities: [],
           teamImage: "/re-navigation.jpg",
         },
         {
           id: "systemArchitecture",
-          name: "System Architecture",
+          name: subteams["System Architecture"].name,
           icon: "system-architecture",
-          description:
-            "The System Architecture sub-team works on building deployment pipelines that bridge our custom AI models with physical robotic hardware. The team focuses on processing live camera feeds into real-time model inference workflows using tools like GStreamer and NVIDIA DeepStream. Additionally, the team takes the outputs of model inference and implement actions such as sending control signals to Arduinos and integrating bounding box data with the Navigation team. By acting as the link between software models and physical execution, their work ensures that Agrobot translates seamlessly into real-world motion and field operations.",
+          description: subteams["System Architecture"].description,
+          profile: subteams["System Architecture"],
           responsibilities: [],
           teamImage: "/re-sys-arch.jpg",
         },
@@ -126,7 +133,7 @@ const {
           name: "Web Development",
           icon: "web-dev",
           description:
-            "The Web Development sub-team builds and maintains AgroBot’s digital platforms, from the public-facing website to internal tools, databases, and dashboards. We design self-hosted services using Docker, VMs, and Kubernetes, develop secure backend systems with Supabase, and create dashboards for observability and monitoring of systems, services, and hardware. Members work on modern frontend and backend systems using React, Astro, TypeScript, Figma, PostgreSQL, and infrastructure tools to support the team’s digital ecosystem.",
+            "The Web Development sub-team builds and maintains Agrobot’s digital platforms, from the public-facing website to internal tools, databases, and dashboards. We design self-hosted services using Docker, VMs, and Kubernetes, develop secure backend systems with Supabase, and create dashboards for observability and monitoring of systems, services, and hardware. Members work on modern frontend and backend systems using React, Astro, TypeScript, Figma, PostgreSQL, and infrastructure tools to support the team’s digital ecosystem.",
           responsibilities: [],
           teamImage: "/re-webdev.jpg",
         },
@@ -135,7 +142,7 @@ const {
           name: "Agricultural Research",
           icon: "agricultural-research",
           description:
-            "The Agricultural Research sub-team provides critical agricultural knowledge and conducts research to support the development of AgroBot and AgroPonics, ensuring our projects are informed by the latest advancements in the field. The team conducts agricultural research, provides domain-specific expertise, reaches out to industry professionals and experts, and collaborates with other sub-teams to ensure agricultural accuracy and relevance in all projects. This work helps integrate real-world agricultural knowledge into innovative technical solutions.",
+            "The Agricultural Research sub-team provides critical agricultural knowledge and conducts research to support the development of Agrobot and AgroPonics, ensuring our projects are informed by the latest advancements in the field. The team conducts agricultural research, provides domain-specific expertise, reaches out to industry professionals and experts, and collaborates with other sub-teams to ensure agricultural accuracy and relevance in all projects. This work helps integrate real-world agricultural knowledge into innovative technical solutions.",
           responsibilities: [],
           teamImage: "/re-research.jpg",
         },
@@ -190,6 +197,8 @@ const {
           <div class="flex flex-wrap justify-center gap-8">
             {group.subteams.map((team) => (
               <SubteamCard
+                profile={team.profile}
+                imageAlt={team.imageAlt}
                 id={team.id}
                 name={team.name}
                 icon={team.icon}

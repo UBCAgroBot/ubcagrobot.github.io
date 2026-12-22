@@ -1,4 +1,6 @@
 ---
+import { getImage } from "astro:assets";
+import teamPhoto from "../assets/images/agrobot-students-working-landing.jpg";
 import "../styles/global.css";
 import Header from "../components/site/Header.astro";
 import Footer from "../components/site/Footer.astro";
@@ -10,10 +12,22 @@ interface Props {
 
 const {
   title = "UBC Agrobot",
-  description = "UBC Agrobot is a UBC student engineering team designing and building autonomous robots and agroponics systems for sustainable agriculture.",
+  description = "UBC Agrobot students design and build autonomous agricultural robots and hydroponic growing systems at the University of British Columbia.",
 } = Astro.props;
 
 const pageTitle = title === "UBC Agrobot" ? title : `${title} | UBC Agrobot`;
+const site = import.meta.env.SITE_URL || Astro.site;
+const canonical = new URL(Astro.url.pathname, site);
+const preview = await getImage({
+  src: teamPhoto,
+  width: 1200,
+  height: 630,
+  format: "jpg",
+  fit: "cover",
+  position: "centre",
+});
+const previewUrl = new URL(preview.src, site);
+const previewAlt = "UBC Agrobot students working on the robot in the workshop";
 ---
 
 <!doctype html>
@@ -27,11 +41,19 @@ const pageTitle = title === "UBC Agrobot" ? title : `${title} | UBC Agrobot`;
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
 
+    <link rel="canonical" href={canonical} />
+    <meta property="og:site_name" content="UBC Agrobot" />
+    <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="/agrobot_logo.png" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={previewUrl.href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={previewAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={previewUrl.href} />
+    <meta name="twitter:image:alt" content={previewAlt} />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
 

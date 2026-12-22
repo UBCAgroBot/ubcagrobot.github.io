@@ -4,27 +4,29 @@ import Section from "../ui/Section.astro";
 
 const items = [
   {
-    team: subteams.Mechanical,
-    image: "/chassis-assembly.webp",
-    alt: "Robot chassis under assembly in the workshop",
-  },
-  {
     team: subteams.Electrical,
+    stages: ["48V safety system · In assembly and EMI testing"],
     image: "/battery-telemetry.webp",
     alt: "Battery telemetry circuit schematic",
   },
   {
     team: subteams.Navigation,
+    stages: ["Navigation and simulation · In development"],
     image: "/navigation-simulation.webp",
     alt: "Simulated robot driving across a field",
   },
   {
     team: subteams["System Architecture"],
+    stages: ["Video pipeline · In development"],
     image: "/teamwork-in-motion.jpg",
     alt: "Team members working together at laptops",
   },
   {
     team: subteams.Mechatronics,
+    stages: [
+      "Herbicide sprayer · Final manufacturing stages",
+      "Robotic arm · Early design",
+    ],
     image: "/automation-with-purpose.jpg",
     alt: "Mechanical assembly open in CAD software",
   },
@@ -61,6 +63,11 @@ const items = [
             <h3 class="mb-2 text-2xl font-semibold text-slate-900">
               {item.team.name}
             </h3>
+            <ul class="text-brand-800 mb-3 text-sm font-semibold tracking-wide">
+              {item.stages.map((stage) => (
+                <li>{stage}</li>
+              ))}
+            </ul>
             <p class="text-lg leading-relaxed whitespace-pre-line text-slate-600">
               {item.team.project}
             </p>

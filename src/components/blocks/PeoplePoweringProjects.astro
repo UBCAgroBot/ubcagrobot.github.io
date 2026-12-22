@@ -11,7 +11,7 @@ import PeoplePoweringProjectsCard from "./PeoplePoweringProjectsCard.astro";
     The people powering the projects
   </h2>
 
-  <div class="grid gap-6 md:grid-cols-3">
+  <div class="flex flex-wrap justify-center gap-6">
     {
       Object.values(subteams).map((team) => (
         <PeoplePoweringProjectsCard

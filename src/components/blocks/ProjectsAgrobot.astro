@@ -1,4 +1,5 @@
 ---
+import { subteams } from "../../data/subteams";
 import Section from "../ui/Section.astro";
 ---
 
@@ -8,17 +9,20 @@ import Section from "../ui/Section.astro";
       <h2
         class="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl"
       >
-        Agrobot
+        REV-3
       </h2>
-      <p class="text-lg leading-relaxed text-slate-700">
-        Agrobot is an autonomous agricultural robot designed to perform precise
-        weeding and collect crop data in real time. With automation and machine
-        vision, it helps growers make smarter, informed decisions.
+      <p class="text-brand-800 text-sm font-semibold tracking-wide uppercase">
+        Mechanical · In manufacturing
       </p>
       <p class="text-lg leading-relaxed text-slate-700">
-        Behind Agrobot is a diverse team of engineers and designers working
-        across hardware, software, and field testing. Their coordinated work
-        ensures Agrobot is adaptable and ready to support real farming needs.
+        Agrobot is an autonomous agricultural robot designed to perform precise
+        weeding and collect crop data in real time.
+      </p>
+      <p class="text-lg leading-relaxed text-slate-700">
+        {subteams.Mechanical.description}
+      </p>
+      <p class="text-lg leading-relaxed text-slate-700">
+        {subteams.Mechanical.project}
       </p>
     </div>
 
